@@ -245,7 +245,7 @@ function Comparison({ experiment }: { experiment: Experiment }) {
         </h2>
         <p>
           {day(result.from)} – {day(result.to)} · {sign(result.net_delta)} após
-          custos. Diferença sem custos: {sign(result.gross_delta)}.
+          custos. Diferença sem custos: {sign(result.gross_delta)}
         </p>
         {result.gross_delta > 0 && result.net_delta <= 0 && (
           <strong>Os custos eliminaram a vantagem aparente.</strong>

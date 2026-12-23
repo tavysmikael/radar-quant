@@ -74,6 +74,8 @@ O painel alterna para **Pesquisa local**. Sem `RADAR_LOCAL=1`, a API rejeita rot
 
 ## Verificação
 
+Em um checkout limpo no macOS, foram executados: build e inicialização via Compose, `alembic check`, downgrade/upgrade em PostgreSQL vazio, importação e treino da demonstração, consulta do OpenAPI, replay por ID com os mesmos retornos e um teste Chromium contra o painel via Nginx. Também passaram Ruff, mypy, cinco testes Python e lint/build Web. O runner da [CI](https://github.com/tavysmikael/radar-quant/actions/workflows/ci.yml) usa Ubuntu 24.04, suportado pela versão fixada do Playwright.
+
 ```sh
 ruff check radar migrations tests
 ruff format --check radar migrations tests
