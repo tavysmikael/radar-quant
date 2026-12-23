@@ -1,0 +1,44 @@
+x-backend: &backend
+  image: radar-quant-backend
+  build:
+    context: .
+    args:
+      RADAR_REVISION: ${RADAR_REVISION:-unknown}
+  environment:
+    DATABASE_URL: postgresql+psycopg://radar:radar@db/radar
+    RADAR_LOCAL: ${RADAR_LOCAL:-0}
+
+services:
+  db:
+    image: postgres:17.9-alpine
+    environment:
+      POSTGRES_DB: radar
+      POSTGRES_USER: radar
+      POSTGRES_PASSWORD: radar
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "radar"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  migrate:
+    <<: *backend
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["alembic", "upgrade", "head"]
+  api:
+    <<: *backend
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    depends_on: [api]
+    ports: ["127.0.0.1:8080:80"]
+
+volumes:
+  pgdata:
