@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+node_modules/
+dist/
+.env
+data/
+*.sqlite*
+playwright-report/
+test-results/
+.DS_Store
+.vscode/
